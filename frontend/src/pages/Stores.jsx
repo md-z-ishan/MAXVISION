@@ -546,7 +546,7 @@ const Stores = () => {
                     </div>
 
                     {/* Timings & Open/Closed Badge */}
-                    <div className="flex items-center gap-2.5 text-gray-600 text-xs md:text-sm mb-2.5 flex-wrap">
+                    <div className="flex items-center gap-2.5 text-gray-600 text-xs md:text-sm mb-4 flex-wrap">
                       <FaClock className="text-blue-500 flex-shrink-0" />
                       <span>{timeInfo.displayText}</span>
                       {timeInfo.hasTimings && !isOpeningSoon && (
@@ -562,28 +562,6 @@ const Stores = () => {
                         )
                       )}
                     </div>
-
-                    {/* Contact Numbers (Plain text below timings, not linked) */}
-                    {(store.phone_primary || store.phone_secondary) && (
-                      <div className="flex items-center gap-2.5 text-gray-600 text-xs md:text-sm mb-3.5 flex-wrap">
-                        <FaPhone className="text-blue-500 flex-shrink-0 text-xs" />
-                        <span className="text-gray-700">
-                          {store.phone_primary && (
-                            <span>
-                              Phone: <span className="font-semibold text-gray-900">{store.phone_primary}</span>
-                            </span>
-                          )}
-                          {store.phone_primary && store.phone_secondary && (
-                            <span className="mx-2 text-gray-300">|</span>
-                          )}
-                          {store.phone_secondary && (
-                            <span>
-                              Alt: <span className="font-semibold text-gray-900">{store.phone_secondary}</span>
-                            </span>
-                          )}
-                        </span>
-                      </div>
-                    )}
 
                     {/* Action Buttons Row */}
                     <div className="pt-3 border-t border-gray-100 flex items-center gap-2 flex-wrap">
@@ -606,52 +584,11 @@ const Stores = () => {
                         </div>
                       )}
 
-                      {/* 2. Call Primary Phone (Hidden if empty) */}
-                      {store.phone_primary && (
-                        <a
-                          href={`tel:${store.phone_primary}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-gray-100 text-gray-800 font-bold text-xs md:text-sm px-3 py-2.5 rounded-xl hover:bg-gray-200 transition-colors border border-gray-200"
-                          title={`Call ${store.phone_primary}`}
-                        >
-                          <FaPhone className="text-blue-600" />
-                          <span>Call</span>
-                        </a>
-                      )}
-
-                      {/* 3. Secondary Phone (Hidden if empty) */}
-                      {store.phone_secondary && (
-                        <a
-                          href={`tel:${store.phone_secondary}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-gray-100 text-gray-800 font-bold text-xs md:text-sm px-3 py-2.5 rounded-xl hover:bg-gray-200 transition-colors border border-gray-200"
-                          title={`Call ${store.phone_secondary}`}
-                        >
-                          <FaPhone className="text-blue-600" />
-                          <span className="hidden sm:inline">Alt</span>
-                        </a>
-                      )}
-
-                      {/* 4. WhatsApp Button (Hidden if empty) */}
-                      {store.whatsapp && (
-                        <a
-                          href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent(`Hello MAXVISION, I want to inquire about ${store.name} (${store.area}).`)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-emerald-600 text-white font-bold text-xs md:text-sm px-3 py-2.5 rounded-xl hover:bg-emerald-700 transition-colors shadow-sm"
-                          title="Chat on WhatsApp"
-                        >
-                          <FaWhatsapp className="text-base" />
-                          <span className="hidden sm:inline">WhatsApp</span>
-                        </a>
-                      )}
-
-                      {/* 5. Copy Address Button */}
+                      {/* 2. Copy Address Button */}
                       <button
                         type="button"
                         onClick={(e) => handleCopyAddress(e, store)}
-                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-white text-gray-700 font-medium text-xs px-3 py-2.5 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors"
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-white text-gray-700 font-medium text-xs px-4 py-2.5 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors"
                         title="Copy Address"
                       >
                         {copiedStoreId === store.id ? (
@@ -662,7 +599,7 @@ const Stores = () => {
                         ) : (
                           <>
                             <FaCopy className="text-gray-500 text-xs" />
-                            <span className="hidden sm:inline">Copy</span>
+                            <span>Copy</span>
                           </>
                         )}
                       </button>
