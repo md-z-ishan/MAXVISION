@@ -22,6 +22,9 @@ const STATIC_STORES = [
     whatsapp: "917485067874",
     opening_time: "10:00:00",
     closing_time: "20:30:00",
+    image: "/images/stores/maxvision_flagship.jpg",
+    visit_note: "Visit our showroom · Main Road",
+    details_url: "https://www.google.com/maps/search/?api=1&query=Sheetal+Tower+Taxi+Stand+Main+Road+Ranchi+Jharkhand",
     maps_url: "https://www.google.com/maps/search/?api=1&query=Sheetal+Tower+Taxi+Stand+Main+Road+Ranchi+Jharkhand",
     embed_url: "https://www.google.com/maps?q=Sheetal+Tower+Taxi+Stand+Main+Road+Ranchi+Jharkhand&output=embed",
     status: "flagship",
@@ -43,8 +46,11 @@ const STATIC_STORES = [
     whatsapp: null,
     opening_time: "10:00:00",
     closing_time: "20:30:00",
-    maps_url: "https://www.google.com/maps/place/23%C2%B021'15.0%22N+85%C2%B017'58.6%22E/@23.354167,85.299611,17z",
-    embed_url: "https://www.google.com/maps?q=23.354167,85.299611&hl=en&z=16&output=embed",
+    image: "/images/stores/optics_world.jpg",
+    visit_note: "Visit our store · Argora Chowk",
+    details_url: "https://www.justdial.com/Ranchi/Optics-World-Near-Argora-Chowk-Argora-Chowk/0651PX651-X651-200311184721-U6E5_BZDET",
+    maps_url: "https://www.google.com/maps/search/?api=1&query=23.354158333333,85.299602777778",
+    embed_url: "https://www.google.com/maps?q=23.354158333333,85.299602777778&hl=en&z=16&output=embed",
     status: "active",
     is_pickup_point: false,
     display_order: 2,
@@ -64,6 +70,9 @@ const STATIC_STORES = [
     whatsapp: null,
     opening_time: "10:00:00",
     closing_time: "20:00:00",
+    image: "/images/stores/store_placeholder.png",
+    visit_note: "Opening Soon · Daily Market",
+    details_url: null,
     maps_url: null,
     embed_url: null,
     status: "opening_soon",
@@ -85,6 +94,9 @@ const STATIC_STORES = [
     whatsapp: null,
     opening_time: "10:00:00",
     closing_time: "20:00:00",
+    image: "/images/stores/store_placeholder.png",
+    visit_note: "Opening Soon · Over Bridge",
+    details_url: null,
     maps_url: null,
     embed_url: null,
     status: "opening_soon",
@@ -106,6 +118,9 @@ const STATIC_STORES = [
     whatsapp: null,
     opening_time: "10:00:00",
     closing_time: "20:00:00",
+    image: "/images/stores/store_placeholder.png",
+    visit_note: "Opening Soon · Harmu",
+    details_url: null,
     maps_url: null,
     embed_url: null,
     status: "opening_soon",
@@ -472,7 +487,12 @@ const Stores = () => {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05, duration: 0.3 }}
-                    onClick={() => setSelectedStoreId(store.id)}
+                    onClick={() => {
+                      setSelectedStoreId(store.id);
+                      if (store.details_url) {
+                        window.open(store.details_url, '_blank');
+                      }
+                    }}
                     className={`
                       relative bg-white rounded-2xl border-2 p-5 md:p-6 transition-all duration-200 cursor-pointer
                       ${isSelected
@@ -482,85 +502,99 @@ const Stores = () => {
                       ${isOpeningSoon ? 'bg-gray-50/70' : 'bg-white'}
                     `}
                   >
-                    {/* Header Row: Title, Tagline and Badges (NEVER OVERLAPPING) */}
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-11 h-11 rounded-full flex items-center justify-center text-white text-lg flex-shrink-0 ${
-                            isFlagship
-                              ? 'bg-blue-700 shadow-sm'
-                              : store.status === 'active'
-                              ? 'bg-emerald-600'
-                              : 'bg-gray-400'
-                          }`}
-                        >
-                          <FaStore />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-bold text-lg text-gray-900 leading-tight">
-                              {store.name}
-                            </h3>
-                            {store.tagline && (
-                              <span className="text-xs bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full border border-blue-100">
-                                {store.tagline}
+                    {/* Top Row: Store Image + Details (Lenskart Style) */}
+                    <div className="flex flex-col sm:flex-row gap-4 items-start mb-3">
+                      {/* Store Thumbnail */}
+                      <div className="w-full sm:w-36 md:w-40 h-32 sm:h-36 rounded-xl overflow-hidden shrink-0 bg-gray-100 border border-gray-200 relative shadow-sm group">
+                        <img
+                          src={store.image || '/images/stores/store_placeholder.png'}
+                          alt={store.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        {isFlagship && (
+                          <span className="absolute top-2 left-2 bg-blue-900/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded shadow">
+                            Flagship
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Header Row: Title, Tagline and Badges */}
+                      <div className="flex-1 min-w-0 w-full">
+                        <div className="flex items-start justify-between gap-2 mb-1.5">
+                          <div>
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="font-bold text-lg text-gray-900 leading-tight">
+                                {store.name}
+                              </h3>
+                              {store.tagline && (
+                                <span className="text-xs bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full border border-blue-100">
+                                  {store.tagline}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs text-gray-500 font-medium mt-0.5">
+                              {store.area}, {store.city || 'Ranchi'}
+                            </p>
+                          </div>
+
+                          {/* Status Badges Group */}
+                          <div className="flex flex-col items-end gap-1 flex-shrink-0">
+                            {isFlagship ? (
+                              <span className="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-blue-200">
+                                Flagship
+                              </span>
+                            ) : store.status === 'active' ? (
+                              <span className="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">
+                                Active
+                              </span>
+                            ) : (
+                              <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200">
+                                Opening Soon
+                              </span>
+                            )}
+
+                            {store.is_pickup_point && (
+                              <span className="bg-indigo-50 text-indigo-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-indigo-200">
+                                Store pickup yahan se
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-gray-500 font-medium mt-0.5">
-                            {store.area}, {store.city || 'Ranchi'}
-                          </p>
+                        </div>
+
+                        {/* Address Line */}
+                        <div className="flex items-start gap-2 text-gray-600 text-xs sm:text-sm mb-2">
+                          <FaMapMarkerAlt className="text-red-500 mt-0.5 flex-shrink-0 text-xs" />
+                          <span className="leading-snug line-clamp-2">
+                            {store.address_line}, {store.area}, {store.city || 'Ranchi'} - {store.pincode}
+                          </span>
+                        </div>
+
+                        {/* Timings & Open/Closed Badge */}
+                        <div className="flex items-center gap-2 text-gray-600 text-xs mb-2 flex-wrap">
+                          <FaClock className="text-blue-500 flex-shrink-0 text-xs" />
+                          <span>{timeInfo.displayText}</span>
+                          {timeInfo.hasTimings && !isOpeningSoon && (
+                            timeInfo.isOpen ? (
+                              <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-0.5 rounded-full text-[10px]">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Open Now
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 bg-gray-100 text-gray-600 border border-gray-200 font-medium px-2 py-0.5 rounded-full text-[10px]">
+                                Closed
+                              </span>
+                            )
+                          )}
+                        </div>
+
+                        {/* Visit Note Badge (Replaces Phone Number Space) */}
+                        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
+                          <FaStore className="text-xs shrink-0 text-blue-600" />
+                          <span>
+                            {store.visit_note || (isFlagship ? "Visit our showroom · Main Road" : store.status === 'active' ? `Visit our store · ${store.area}` : `Opening Soon · ${store.area}`)}
+                          </span>
                         </div>
                       </div>
-
-                      {/* Status Badges Group */}
-                      <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                        {isFlagship ? (
-                          <span className="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-blue-200">
-                            Flagship
-                          </span>
-                        ) : store.status === 'active' ? (
-                          <span className="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">
-                            Active
-                          </span>
-                        ) : (
-                          <span className="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200">
-                            Opening Soon
-                          </span>
-                        )}
-
-                        {store.is_pickup_point && (
-                          <span className="bg-indigo-50 text-indigo-700 text-[10px] font-semibold px-2 py-0.5 rounded border border-indigo-200">
-                            Store pickup yahan se
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Address Line */}
-                    <div className="flex items-start gap-2.5 text-gray-600 text-sm mb-2.5">
-                      <FaMapMarkerAlt className="text-red-500 mt-1 flex-shrink-0 text-xs" />
-                      <span className="leading-snug">
-                        {store.address_line}, {store.area}, {store.city || 'Ranchi'} - {store.pincode}
-                      </span>
-                    </div>
-
-                    {/* Timings & Open/Closed Badge */}
-                    <div className="flex items-center gap-2.5 text-gray-600 text-xs md:text-sm mb-4 flex-wrap">
-                      <FaClock className="text-blue-500 flex-shrink-0" />
-                      <span>{timeInfo.displayText}</span>
-                      {timeInfo.hasTimings && !isOpeningSoon && (
-                        timeInfo.isOpen ? (
-                          <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-0.5 rounded-full text-[11px]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            Open Now
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 bg-gray-100 text-gray-600 border border-gray-200 font-medium px-2 py-0.5 rounded-full text-[11px]">
-                            Closed
-                          </span>
-                        )
-                      )}
                     </div>
 
                     {/* Action Buttons Row */}
