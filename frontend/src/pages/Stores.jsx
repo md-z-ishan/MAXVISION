@@ -38,11 +38,11 @@ const STATIC_STORES = [
     city: "Ranchi",
     state: "Jharkhand",
     pincode: "834002",
-    phone_primary: null,
-    phone_secondary: null,
+    phone_primary: "07947125752",
+    phone_secondary: "7033353140",
     whatsapp: null,
     opening_time: "10:00:00",
-    closing_time: null,
+    closing_time: "20:30:00",
     maps_url: "https://www.google.com/maps/place/23%C2%B021'15.0%22N+85%C2%B017'58.6%22E/@23.354167,85.299611,17z",
     embed_url: "https://www.google.com/maps?q=23.354167,85.299611&hl=en&z=16&output=embed",
     status: "active",
@@ -214,12 +214,15 @@ const Stores = () => {
     return () => { isMounted = false; };
   }, []);
 
-  // Copy address to clipboard
+  // Copy address to clipboard (or JustDial link for Optics World)
   const handleCopyAddress = (e, store) => {
     e.stopPropagation();
-    const fullAddress = `${store.name}, ${store.address_line}, ${store.area}, ${store.city || 'Ranchi'}, ${store.state || 'Jharkhand'} - ${store.pincode || ''}`;
+    let textToCopy = `${store.name}, ${store.address_line}, ${store.area}, ${store.city || 'Ranchi'}, ${store.state || 'Jharkhand'} - ${store.pincode || ''}`;
+    if (store.name && store.name.toLowerCase().includes('optics world')) {
+      textToCopy = 'https://www.justdial.com/Ranchi/Optics-World-Near-Argora-Chowk-Argora-Chowk/0651PX651-X651-200311184721-U6E5_BZDET';
+    }
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(fullAddress);
+      navigator.clipboard.writeText(textToCopy);
       setCopiedStoreId(store.id);
       setTimeout(() => setCopiedStoreId(null), 2000);
     }
@@ -543,7 +546,7 @@ const Stores = () => {
                     </div>
 
                     {/* Timings & Open/Closed Badge */}
-                    <div className="flex items-center gap-2.5 text-gray-600 text-xs md:text-sm mb-4 flex-wrap">
+                    <div className="flex items-center gap-2.5 text-gray-600 text-xs md:text-sm mb-2.5 flex-wrap">
                       <FaClock className="text-blue-500 flex-shrink-0" />
                       <span>{timeInfo.displayText}</span>
                       {timeInfo.hasTimings && !isOpeningSoon && (
@@ -559,6 +562,28 @@ const Stores = () => {
                         )
                       )}
                     </div>
+
+                    {/* Contact Numbers (Plain text below timings, not linked) */}
+                    {(store.phone_primary || store.phone_secondary) && (
+                      <div className="flex items-center gap-2.5 text-gray-600 text-xs md:text-sm mb-3.5 flex-wrap">
+                        <FaPhone className="text-blue-500 flex-shrink-0 text-xs" />
+                        <span className="text-gray-700">
+                          {store.phone_primary && (
+                            <span>
+                              Phone: <span className="font-semibold text-gray-900">{store.phone_primary}</span>
+                            </span>
+                          )}
+                          {store.phone_primary && store.phone_secondary && (
+                            <span className="mx-2 text-gray-300">|</span>
+                          )}
+                          {store.phone_secondary && (
+                            <span>
+                              Alt: <span className="font-semibold text-gray-900">{store.phone_secondary}</span>
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                    )}
 
                     {/* Action Buttons Row */}
                     <div className="pt-3 border-t border-gray-100 flex items-center gap-2 flex-wrap">
