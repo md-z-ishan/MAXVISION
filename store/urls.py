@@ -45,6 +45,7 @@ from . import api_views
 
 router = DefaultRouter()
 router.register(r'api/products', api_views.ProductViewSet, basename='api_products')
+router.register(r'api/stores', api_views.StoreViewSet, basename='api_stores')
 router.register(r'api/cart', api_views.CartViewSet, basename='api_cart')
 router.register(r'api/wishlist', api_views.WishlistViewSet, basename='api_wishlist')
 router.register(r'api/addresses', api_views.AddressViewSet, basename='api_addresses')

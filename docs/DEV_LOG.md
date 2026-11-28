@@ -368,3 +368,51 @@ cp backups/db.sqlite3 db.sqlite3
   * Public Products: `http://localhost:8000/api/products/` -> HTTP 200 OK (30 products loaded)
   * Frontend: `http://localhost:5173/` -> HTTP 200 OK
 * Zero deletions verified: `git diff --diff-filter=D --name-only` returns 0 files.
+
+---
+
+## [Stage 15] Store Locator Upgrade & Multi-Store Partner Architecture (Optics World Argora)
+**Date:** 2026-11-28  
+**Branch:** `feature/full-build` (Strictly local commits, no push)  
+
+### 1. Additive Backend Model & Migrations
+* **Store Model (`store/models.py`):**
+  * Created `Store` model: `name`, `tagline` (blank), `address_line`, `area`, `city` (default `'Ranchi'`), `state` (default `'Jharkhand'`), `pincode`, `phone_primary`, `phone_secondary`, `whatsapp`, `opening_time`, `closing_time` (nullable), `maps_url`, `embed_url`, `latitude`/`longitude` (optional, no guessing), `status` (`'flagship'`, `'active'`, `'opening_soon'`), `is_pickup_point` (boolean), `photo` (optional upload), `display_order`, and `is_visible`.
+  * Preserved strict business rule: online orders and in-store pickup are restricted exclusively to MAXVISION Flagship Store (`Sheetal Tower, Taxi Stand, Main Road, Ranchi 834001`). Partner locations are showcase/partner stores with `is_pickup_point = False`.
+* **Database Migrations:**
+  * Schema migration `store/migrations/0010_store_model.py`: Creates table `store_store`.
+  * Data migration `store/migrations/0011_seed_stores.py`: Populates the initial 5 store locations strictly if the table is empty (`Store.objects.exists() == False`), ensuring owner edits in Django Admin are never overwritten.
+    1. **MAXVISION (Flagship):** Sheetal Tower, Taxi Stand, Main Road, Ranchi 834001. `status='flagship'`, `is_pickup_point=True`, exact showroom Google Maps pin preserved.
+    2. **Optics World:** Sunita Mall, Near Argora Chowk, Argora Chowk, Ranchi 834002. `status='active'`, `is_pickup_point=False`, opening time 10:00 AM, exact coordinates `23.354167, 85.299611`.
+    3. **Daily Market:** Ranchi, opening_soon.
+    4. **Over Bridge:** Ranchi, opening_soon.
+    5. **Harmu:** Ranchi, opening_soon.
+
+### 2. Public Read-Only API & RBAC Security
+* **StoreViewSet (`store/api_views.py`):**
+  * Read-only public API `GET /api/stores/` powered by `ReadOnlyModelViewSet` and `AllowAny` + `OptionalJWTAuthentication`.
+  * Filters strictly `is_visible=True` and orders by `display_order`.
+  * Anonymous and customer write attempts (`POST`, `PUT`, `DELETE`) are strictly rejected with HTTP 405 Method Not Allowed / 401 Unauthorized.
+* **RBAC & Admin Restrictions:**
+  * `StoreAdmin` in `store/admin.py`: Registered with list view (`name`, `area`, `status`, `is_pickup_point`, `is_visible`), filters (`status`, `is_pickup_point`, `is_visible`), and search. Overrode `has_delete_permission` so only Superuser (Developer) can delete; Shop Owner role has view, add, and change access without delete permission.
+  * Updated `store/management/commands/setup_roles.py` to assign `view_store`, `add_store`, `change_store` to the Shop Owner group (total 21 permissions).
+  * Documented role matrix in `docs/ROLE_PERMISSION_MATRIX.md`.
+
+### 3. Responsive eCommerce Frontend (`frontend/src/pages/Stores.jsx`)
+* **Split Interactive Layout:**
+  * Desktop (lg+): Left column scrollable store cards, right column sticky interactive Google Maps iframe (embeds map pin and updates synchronously when any store card is clicked).
+  * Mobile (<lg): Single-column store cards with smooth-scroll "View on Map" triggers.
+* **Store Card Enhancements:**
+  * Badge layering: Tagline, Status (`Flagship Store` / `Opening Soon`), and Pickup badges positioned cleanly without text overlapping.
+  * Timings & Status: Live open/closed calculation using `Intl.DateTimeFormat` with time zone `Asia/Kolkata`. For stores with null closing time (e.g. Optics World), displays "Timings ke liye call karein" without misleading open/closed badges.
+  * Action Buttons (min 44px touch targets): Direct Call (`tel:`), WhatsApp (`wa.me`), Get Directions (`maps_url` / fallback query), and Copy Address with visual "Copied!" confirmation. Buttons for empty contact fields are omitted cleanly. Opening Soon store buttons are gracefully disabled.
+  * Prominent Ranchi Pickup Notice Banner: *"Online orders aur store pickup MAXVISION (Taxi Stand) se hote hain."*
+  * Search & Filter Chips: Area / Pincode text search with quick filters ("All", "Open now", "Store Pickup").
+  * SEO: Structured data `LocalBusiness` JSON-LD rendered for the Flagship store.
+
+### 4. Automated Tests & Quality Verification
+* Added `store/tests_stores.py` (7 tests verifying API read-only behavior, visibility filtering, write rejection, seed idempotence, admin RBAC, and pickup flags).
+* Updated `store/tests_stage11_rbac.py` verifying Shop Owner permissions for store management.
+* Test suite results: **All 20 store & RBAC tests PASS**.
+* System check clean: `0 issues identified`.
+* Zero deletions: strictly additive, zero existing features or exports removed.

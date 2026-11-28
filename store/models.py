@@ -298,3 +298,49 @@ class Address(models.Model):
         super().save(*args, **kwargs)
 
 
+class Store(models.Model):
+    STATUS_CHOICES = [
+        ('flagship', 'Flagship Store'),
+        ('active', 'Active Store'),
+        ('opening_soon', 'Opening Soon'),
+    ]
+
+    name = models.CharField(max_length=150)
+    tagline = models.CharField(max_length=150, blank=True, null=True)
+    address_line = models.CharField(max_length=255)
+    area = models.CharField(max_length=100)
+    city = models.CharField(max_length=100, default='Ranchi')
+    state = models.CharField(max_length=100, default='Jharkhand')
+    pincode = models.CharField(max_length=10)
+
+    phone_primary = models.CharField(max_length=20, blank=True, null=True)
+    phone_secondary = models.CharField(max_length=20, blank=True, null=True)
+    whatsapp = models.CharField(max_length=20, blank=True, null=True)
+
+    opening_time = models.TimeField(blank=True, null=True)
+    closing_time = models.TimeField(blank=True, null=True)
+
+    maps_url = models.TextField(blank=True, null=True)
+    embed_url = models.TextField(blank=True, null=True)
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, blank=True, null=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, blank=True, null=True)
+
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='active')
+    is_pickup_point = models.BooleanField(default=False)
+    photo = models.ImageField(upload_to='stores/', blank=True, null=True)
+    display_order = models.PositiveIntegerField(default=0)
+    is_visible = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['display_order', 'id']
+        verbose_name = 'Store'
+        verbose_name_plural = 'Stores'
+
+    def __str__(self):
+        return f"{self.name} ({self.area})"
+
+
+

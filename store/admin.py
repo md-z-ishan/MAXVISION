@@ -6,7 +6,7 @@ from datetime import timedelta
 from .models import (
     Product, Cart, Wishlist, Order, OrderItem, Prescription,
     UserProfile, Invoice, HomeVisitRequest, OrderStatusHistory,
-    StorePaymentSettings, Address
+    StorePaymentSettings, Address, Store
 )
 
 # === DEVELOPER SUPERUSER PRIVILEGE GUARD FOR AUTH & USERS ===
@@ -207,4 +207,16 @@ class AddressAdmin(admin.ModelAdmin):
     search_fields = ('full_name', 'mobile', 'street_address', 'pincode', 'user__username')
 
 admin.site.register(Address, AddressAdmin)
+
+
+class StoreAdmin(admin.ModelAdmin):
+    list_display = ('name', 'area', 'status', 'is_pickup_point', 'is_visible', 'display_order')
+    list_filter = ('status', 'is_visible', 'is_pickup_point', 'city')
+    search_fields = ('name', 'area', 'pincode', 'address_line')
+
+    def has_delete_permission(self, request, obj=None):
+        # Owner cannot delete stores (only superuser can)
+        return bool(request.user and request.user.is_superuser)
+
+admin.site.register(Store, StoreAdmin)
 

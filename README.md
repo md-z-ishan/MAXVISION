@@ -142,7 +142,7 @@ Every feature has been audited against actual source code and automated tests. F
 | **Visual Order Tracking** | 5-Stage Flipkart/Amazon style tracker | **VERIFIED** | Displays `Pending` ➡️ `Accepted` ➡️ `Processing Lenses` ➡️ `Shipped` ➡️ `Delivered` with timestamp history. |
 | **Automated Tax Invoicing** | GST-compliant ReportLab PDF invoice | **VERIFIED** | Itemized invoice generated on-the-fly with Ranchi shop address, downloadable by customer and staff. |
 | **Customer Address Book** | Multi-address CRUD with default selector | **VERIFIED** | Object-level user isolation; default address toggle updates siblings atomically. |
-| **Store Locator & Directions** | Ranchi Sheetal Tower Showroom | **VERIFIED** | Google Maps link and dual store call buttons (`7485067874` / `7033353140`). |
+| **Store Locator & Directions** | Ranchi Showrooms (Flagship + Partner Optics World + 3 Upcoming) | **VERIFIED** | Real e-commerce store locator with split layout, live Google Maps sticky embed, search/filter chips, and Asia/Kolkata live timings. Online orders and pickup restricted to Flagship. |
 | **Hyperlocal Delivery (834001/834002)** | Strict delivery pincode gate | **VERIFIED** | Enforced across Product Details, Cart, Checkout, Profile, and Backend `AddressSerializer` / `CheckoutAPI`. In-store pickup available for all. |
 | **Public Catalog Resilience** | Optional JWT auth & Token refresh | **VERIFIED** | Public product catalog protected against 401 crashes on expired visitor tokens; auto Axios refresh & fallback. |
 | **Role-Based Access Control** | 3-Tier Access (Developer, Shop Owner, Customer) | **VERIFIED** | Developer (Superuser), Single Shop Owner (18 permissions, locks), Customer (isolated). |
@@ -237,7 +237,8 @@ Every feature has been audited against actual source code and automated tests. F
 
 ### 4.10 Doorstep "Try @ Home", Ranchi Store Locator & Homepage Services
 * **Doorstep Home Visit Booking (`/try-at-home`):** Ranchi residents can schedule a free home visit for eye testing and frame trials. Requests are tracked in Django Admin (`HomeVisitRequest`).
-* **Store Locator (`/stores`):** Interactive Ranchi showroom guide with direct Google Maps directions and dual one-click call buttons (`7485067874` / `7033353140`).
+* **Store Locator (`/stores`):** Interactive Ranchi store locator with split-screen responsive layout (store cards + sticky Google Maps embed). Includes MAXVISION Flagship Showroom (Sheetal Tower, Taxi Stand 834001, pickup enabled), Optics World partner showroom (Sunita Mall, Argora Chowk 834002), and 3 upcoming Ranchi locations (Daily Market, Over Bridge, Harmu). Features real-time Asia/Kolkata open/closed timings, search & filter chips, one-click calling (`tel:`), WhatsApp (`wa.me`), directions, and address clipboard copy.
+* **Store Pickup Policy:** Online order pickup is strictly fulfilled at MAXVISION Flagship Store (Sheetal Tower, Taxi Stand, Main Road, Ranchi – 834001). Partner locations are for in-person consultation and catalog viewing.
 * **Homepage "Premium Eye Care Services" Integration:**
   - **Visit Store Card:** Directly linked to `/stores` with interactive hover animations.
   - **Home Visit Card:** Directly linked to `/try-at-home` for doorstep appointment bookings.

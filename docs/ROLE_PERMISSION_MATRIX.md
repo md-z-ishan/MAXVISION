@@ -23,6 +23,9 @@
 | **UPI Verification & "Mark Paid" Action** | Full Access | Allowed via Admin Action | ❌ Blocked | ❌ Blocked |
 | **StorePaymentSettings: View & Update** | Full Access | Allowed via Admin (Singleton) | Read Active Settings | Read Active Settings |
 | **StorePaymentSettings: Delete** | ❌ Blocked (Singleton) | ❌ Blocked (Singleton) | ❌ Blocked | ❌ Blocked |
+| **Store Locator: Browse (`/api/stores/`)** | Full Access | Full Access | Read-Only (Public) | Read-Only (Public) |
+| **Store Locator: Add / Change Stores** | Full Access | Allowed via Admin | ❌ Blocked (405) | ❌ Blocked (401) |
+| **Store Locator: Delete Store Record** | Allowed | ❌ Forbidden (Guard Enforced) | ❌ Forbidden | ❌ Forbidden |
 | **Invoices: Download ReportLab PDF** | Any Order | Any Order (`is_staff`) | Own Order Only (`order.user`) | ❌ 401 Unauthorized |
 | **Invoices: Delete Record** | Allowed | ❌ Forbidden (Guard Enforced) | ❌ Forbidden | ❌ Forbidden |
 | **Prescriptions: View / Download** | Any Order | Any Order (`is_staff`) | Own Order Only (`order.user`) | ❌ 401 Unauthorized |

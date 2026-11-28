@@ -104,6 +104,11 @@ class Stage11RBACFullTestSuite(TestCase):
         self.assertTrue(self.owner.has_perm('store.change_product'))
         self.assertTrue(self.owner.has_perm('store.view_storepaymentsettings'))
         self.assertTrue(self.owner.has_perm('store.change_storepaymentsettings'))
+        # Store locator permissions
+        self.assertTrue(self.owner.has_perm('store.view_store'))
+        self.assertTrue(self.owner.has_perm('store.add_store'))
+        self.assertTrue(self.owner.has_perm('store.change_store'))
+        self.assertFalse(self.owner.has_perm('store.delete_store'))
 
     # TEST 3: Owner cannot access User, Group or Permission management in Admin
     def test_owner_cannot_access_user_group_admin(self):

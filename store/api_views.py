@@ -16,12 +16,13 @@ from django.core.mail import send_mail
 from .models import (
     Product, Cart, Wishlist, Order, OrderItem,
     HomeVisitRequest, Prescription, OrderStatusHistory,
-    StorePaymentSettings, Address, Invoice, UserProfile
+    StorePaymentSettings, Address, Invoice, UserProfile, Store
 )
 from .serializers import (
     ProductSerializer, CartSerializer, WishlistSerializer, 
     OrderSerializer, UserSerializer, HomeVisitRequestSerializer,
-    PrescriptionSerializer, AddressSerializer, StorePaymentSettingsSerializer
+    PrescriptionSerializer, AddressSerializer, StorePaymentSettingsSerializer,
+    StoreSerializer
 )
 from .utils import render_to_pdf, generate_serial_number, notify_shop
 import uuid
@@ -123,6 +124,20 @@ class ProductViewSet(viewsets.ReadOnlyModelViewSet):
             'lens_types': [lt for lt in lens_types if lt],
             'wear_durations': [wd for wd in wear_durations if wd],
         })
+
+# -- STORE LOCATOR VIEWS --
+class StoreViewSet(viewsets.ReadOnlyModelViewSet):
+    """
+    Public read-only store locator API.
+    Only visible stores ordered by display_order.
+    Writes are strictly forbidden via customer/anonymous API (managed only in Django Admin).
+    """
+    serializer_class = StoreSerializer
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = [OptionalJWTAuthentication]
+
+    def get_queryset(self):
+        return Store.objects.filter(is_visible=True).order_by('display_order', 'id')
 
 # -- CART VIEWS --
 class CartViewSet(viewsets.ModelViewSet):

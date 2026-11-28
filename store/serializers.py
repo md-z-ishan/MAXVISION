@@ -2,7 +2,7 @@ from rest_framework import serializers
 from django.contrib.auth.models import User
 from .models import (
     Product, Prescription, UserProfile, Cart, Wishlist,
-    Order, OrderItem, HomeVisitRequest, StorePaymentSettings, Address
+    Order, OrderItem, HomeVisitRequest, StorePaymentSettings, Address, Store
 )
 
 class HomeVisitRequestSerializer(serializers.ModelSerializer):
@@ -111,4 +111,30 @@ class OrderSerializer(serializers.ModelSerializer):
             'delivery_charge', 'prescription', 'prescription_file', 'payment_verified_at',
             'created_at', 'updated_at', 'items'
         ]
+
+
+class StoreSerializer(serializers.ModelSerializer):
+    photo_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Store
+        fields = [
+            'id', 'name', 'tagline', 'address_line', 'area', 'city', 'state',
+            'pincode', 'phone_primary', 'phone_secondary', 'whatsapp',
+            'opening_time', 'closing_time', 'maps_url', 'embed_url',
+            'latitude', 'longitude', 'status', 'is_pickup_point', 'photo',
+            'photo_url', 'display_order', 'is_visible', 'created_at', 'updated_at'
+        ]
+
+    def get_photo_url(self, obj):
+        if obj.photo:
+            try:
+                request = self.context.get('request')
+                if request:
+                    return request.build_absolute_uri(obj.photo.url)
+                return f"http://127.0.0.1:8000{obj.photo.url}"
+            except Exception:
+                pass
+        return None
+
 

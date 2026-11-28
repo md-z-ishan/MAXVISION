@@ -4,7 +4,7 @@ from django.contrib.contenttypes.models import ContentType
 from store.models import (
     Product, StorePaymentSettings, Order, OrderItem,
     Invoice, Prescription, HomeVisitRequest,
-    OrderStatusHistory, Address, UserProfile
+    OrderStatusHistory, Address, UserProfile, Store
 )
 
 class Command(BaseCommand):
@@ -46,6 +46,9 @@ class Command(BaseCommand):
             # Customer fulfillment contact & shipping address information (view only, no delete)
             'view_address',
             'view_userprofile',
+
+            # Store Locator: Add, update, and view physical stores (strictly no delete)
+            'view_store', 'add_store', 'change_store',
         ]
 
         # 3. Fetch matching Permission objects
@@ -55,7 +58,7 @@ class Command(BaseCommand):
         for perm in permissions:
             if perm.content_type.app_label in ['auth', 'contenttypes', 'sessions', 'admin']:
                 raise RuntimeError(f"Security Violation: Leaked system permission {perm.codename}")
-            if perm.codename.startswith('delete_') and perm.content_type.model in ['order', 'invoice', 'prescription', 'orderstatushistory']:
+            if perm.codename.startswith('delete_') and perm.content_type.model in ['order', 'invoice', 'prescription', 'orderstatushistory', 'store']:
                 raise RuntimeError(f"Security Violation: Critical record delete permission {perm.codename}")
 
         # 4. Set permissions (replaces existing permissions for idempotency)
