@@ -406,7 +406,7 @@ cp backups/db.sqlite3 db.sqlite3
   * Badge layering: Tagline, Status (`Flagship Store` / `Opening Soon`), and Pickup badges positioned cleanly without text overlapping.
   * Timings & Status: Live open/closed calculation using `Intl.DateTimeFormat` with time zone `Asia/Kolkata`. For stores with null closing time (e.g. Optics World), displays "Timings ke liye call karein" without misleading open/closed badges.
   * Action Buttons: Streamlined to strictly **Get Directions** and **Copy** buttons (with Justdial link for Optics World). Phone number text rows and Call/Alt/WhatsApp buttons removed for a clean, distraction-free card interface.
-  * Prominent Ranchi Pickup Notice Banner: *"Online orders aur store pickup MAXVISION (Taxi Stand) se hote hain."*
+  * Prominent Ranchi Pickup Notice Banner (English): *"Online orders are fulfilled from MAXVISION (Taxi Stand). In-store pickup and visits are available at any of our store locations."*
   * Search & Filter Chips: Area / Pincode text search with quick filters ("All", "Open now", "Store Pickup").
   * SEO: Structured data `LocalBusiness` JSON-LD rendered for the Flagship store.
 

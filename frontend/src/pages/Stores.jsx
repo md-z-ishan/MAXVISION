@@ -333,7 +333,7 @@ const Stores = () => {
             Notice
           </span>
           <span>
-            Online orders aur store pickup <strong>MAXVISION (Taxi Stand)</strong> se hote hain.
+            Online orders are fulfilled from <strong>MAXVISION (Taxi Stand)</strong>. In-store pickup and visits are available at any of our store locations.
           </span>
         </div>
       </div>
